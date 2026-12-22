@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { Header, Footer, Block, SectionHeader } from "@/components/ui";
 
 export const metadata = {
@@ -6,7 +7,9 @@ export const metadata = {
   openGraph: { title: "運営者情報 | AIえらびマップ", url: "/about" },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const host = (await headers()).get("host")?.toLowerCase();
+  const showOffice = host === "www.aierabi.com" || host === "aierabi.com";
   return (
     <div className="min-h-screen bg-[#fbfbfd]">
       <Header />
@@ -22,7 +25,7 @@ export default function AboutPage() {
 
           <div>
             <h2 className="text-[14px] font-semibold mb-1.5">運営</h2>
-            <p className="text-[#6e6e73]">aiえらびマップ事務局</p>
+            <p className="text-[#6e6e73]">{showOffice ? "aiえらびマップ事務局" : "AIえらびマップ編集部"}</p>
           </div>
 
           <div>
@@ -50,9 +53,15 @@ export default function AboutPage() {
 
           <div>
             <h2 className="text-[14px] font-semibold mb-1.5">お問い合わせ</h2>
-            <p className="mt-2">
-              <a href="mailto:info@aierabi.com" className="underline underline-offset-4">info@aierabi.com</a>
-            </p>
+            {showOffice ? (
+              <p className="mt-2">
+                <a href="mailto:info@aierabi.com" className="underline underline-offset-4">info@aierabi.com</a>
+              </p>
+            ) : (
+              <p className="text-[#6e6e73]">
+                内容の誤り、掲載に関するお問い合わせはX（Twitter）のDMよりご連絡ください。
+              </p>
+            )}
           </div>
 
         </div>
