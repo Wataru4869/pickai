@@ -23,6 +23,7 @@ export default function AboutPage() {
           <div>
             <h2 className="text-[14px] font-semibold mb-1.5">運営</h2>
             <p className="text-[#6e6e73]">AIえらびマップ編集部</p>
+            <p className="mt-1">運営責任者　吉田 航（Wataru Yoshida）</p>
           </div>
 
           <div>
@@ -51,7 +52,10 @@ export default function AboutPage() {
           <div>
             <h2 className="text-[14px] font-semibold mb-1.5">お問い合わせ</h2>
             <p className="text-[#6e6e73]">
-              内容の誤り、掲載に関するお問い合わせはX（Twitter）のDMよりご連絡ください。
+              掲載内容の訂正や、SNS投稿管理サービス「aierabi」に関するお問い合わせは、メールでご連絡ください。
+            </p>
+            <p className="mt-2">
+              <a href="mailto:info@aierabi.com" className="underline underline-offset-4">info@aierabi.com</a>
             </p>
           </div>
 
